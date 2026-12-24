@@ -431,3 +431,46 @@ events:
         type: string
         required: true
         max_length: 128
+
+# ============================================================
+# LANGUAGE BINDINGS
+#
+# Every language is generated from this file as plain native code: no shared
+# runtime, no FFI, no WebAssembly. These rules make the generated code behave
+# the same everywhere; conformance/cases/ checks them.
+# ============================================================
+language_bindings:
+  severity_number:             # OTel SeverityNumber for each severity
+    TRACE: 1
+    DEBUG: 5
+    INFO: 9
+    WARN: 13
+    ERROR: 17
+    FATAL: 21
+  naming:                      # http.request.completed becomes ...
+    java:   HttpRequestCompletedEvent
+    node:   httpRequestCompleted
+    python: http_request_completed
+    go:     HTTPRequestCompleted
+  required_missing: reject     # raise / return an error; never emit a partial record
+  optional_missing: omit       # leave the attribute out; never emit null
+  body_missing: "null"         # text used in a body for an optional field that is absent
+  over_limit: truncate         # applies to required and optional strings
+  length_unit: code_points     # max_length counts Unicode code points, never bytes or UTF-16
+                               # units, so no language can cut a character in half
+
+# ============================================================
+# PERFORMANCE RULES
+#
+# Speed is the main goal. The perf agent measures these for every language;
+# a miss sends the work back to the implementer.
+# ============================================================
+performance:
+  disabled_level_allocations: 0    # level is checked before any event object or body is built
+  body_rendering: after_level_check
+  caller_thread_io: false          # encoding may run on the caller; network and disk I/O may not
+  queue: bounded
+  queue_full: drop_and_count       # never block the application; expose the dropped count
+  export_paths: [otel_sdk, generated_encoder]
+                                   # benchmark both; the faster one that passes conformance
+                                   # becomes the default for that language
