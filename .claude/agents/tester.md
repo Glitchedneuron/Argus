@@ -1,6 +1,6 @@
 ---
 name: tester
-description: Writes and runs extra tests for one language: edge cases, concurrency, trace correlation and export. Use after an implementer finishes.
+description: Writes and runs extra tests for one language, covering edge cases, concurrency, trace correlation and export. Use after an implementer finishes.
 tools: Read, Grep, Glob, Write, Edit, Bash
 model: sonnet
 ---

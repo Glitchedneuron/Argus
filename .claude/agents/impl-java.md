@@ -14,7 +14,8 @@ LANGUAGE
 - OTel SDK: io.opentelemetry:opentelemetry-sdk-logs and the OTLP exporter.
 - Adapters: an SLF4J 2 provider, a Logback appender and a log4j2 appender, plus Spring Boot
   setup if the design asks for it. Put each in its own module named argus-logging-<name>/,
-  so an app only pulls in what it uses.
+  so an app only pulls in what it uses. You may add modules and dependency versions to
+  the root pom.xml.
 - Conformance runner: conformance/runners/java/, as described in conformance/README.md.
 - The argus-tracing modules are not yours. Do not change them.
 
