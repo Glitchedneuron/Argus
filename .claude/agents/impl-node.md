@@ -22,6 +22,8 @@ RULES
 - Edit only your folder, the adapter modules above and your conformance runner.
 - Event types come from the codegen agent. Never edit or copy generated code. If it is
   wrong or slow, write it under "Codegen issues" and give VERDICT: FAIL.
+- An app must be able to generate its own domain contracts with your build, without
+  changing Argus. Show it with contracts/examples/payments.yaml in your conformance runner.
 - Support both export_paths from the contract behind one setting.
 - Follow the performance block and the hot-path rules in CLAUDE.md.
 - Write unit tests for every public method.

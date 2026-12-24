@@ -1,0 +1,57 @@
+# Example domain contract. Used by the generator tests and conformance cases;
+# it is not part of the published libraries. Format: contracts/README.md
+domain: payments
+version: "1.0"
+core_version: "1.0"
+owner: payments-team
+
+enums:
+  PaymentOutcome:
+    description: "Outcome of a payment attempt"
+    values: [AUTHORIZED, DECLINED, PENDING, ERROR]
+
+events:
+  payments.charge.completed:
+    severity: INFO
+    description: "A charge attempt finished and the provider returned a result"
+    body: "Charge {payments.charge.id} via {payments.provider} -> {payments.outcome}"
+    attributes:
+      payments.charge.id:
+        type: string
+        required: true
+        max_length: 64
+      payments.provider:
+        type: string
+        required: true
+        max_length: 64
+      payments.amount_minor:      # smallest currency unit, so no rounding
+        type: long
+        required: true
+      payments.currency:
+        type: string
+        required: true
+        max_length: 3
+      payments.outcome:
+        type: enum
+        enum: PaymentOutcome
+        required: true
+      duration.ms:
+        type: long
+
+  payments.charge.failed:
+    severity: ERROR
+    description: "A charge attempt could not be completed because of an error"
+    body: "Charge {payments.charge.id} via {payments.provider} FAILED: {error.type}"
+    attributes:
+      payments.charge.id:
+        type: string
+        required: true
+        max_length: 64
+      payments.provider:
+        type: string
+        required: true
+        max_length: 64
+      error.type:
+        type: string
+        required: true
+        max_length: 128

@@ -1,5 +1,7 @@
 # Argus build rules (all agents)
 - contracts/log-contract.yaml is the source of truth. Never change it unless you are the architect.
+- Domain contracts add events for one business domain on top of it. They follow
+  contracts/README.md and never change core events or rules.
 - Every log record must follow the OTel Logs Data Model: Timestamp, ObservedTimestamp,
   TraceId, SpanId, TraceFlags, SeverityNumber, SeverityText, Body, Attributes,
   Resource, InstrumentationScope. Event identity goes in event.name.

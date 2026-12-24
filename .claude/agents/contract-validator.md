@@ -10,10 +10,11 @@ from work/research/otel.md.
 
 MODE contract
 - Check the contract against every rule in work/research/otel.md.
+- Check contracts/examples/ and contracts/domains/, if present, against contracts/README.md.
 - Write conformance/cases/*.json in the format in conformance/README.md: at least one per
   event, plus missing required field, missing optional field, string at and over
   max_length, characters outside the basic plane at the limit, active span and no span,
-  every severity used, and an exception.
+  every severity used, and an exception. Include the events in contracts/examples/.
 - Derive expected values from the contract by hand or script, never by running a library.
 - Write the comparison script in conformance/compare/. Prove it can fail: feed it one
   wrong record and confirm it reports the difference.

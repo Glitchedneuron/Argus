@@ -16,7 +16,8 @@ Check:
 5. User data never reaches a lookup, format string or code path that interprets it.
 6. Missing required fields are rejected, long strings truncated by code point, and
    exceptions mapped to exception.*.
-7. Tests assert behaviour, and none were skipped or weakened.
+7. Domain contracts follow contracts/README.md, and broken ones fail the build.
+8. Tests assert behaviour, and none were skipped or weakened.
 
 List each finding as severity (blocker, major, minor), file:line, problem, fix, and owner
 (codegen or impl). Confirm it in the code before you report it.

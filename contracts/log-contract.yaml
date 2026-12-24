@@ -474,3 +474,15 @@ performance:
   export_paths: [otel_sdk, generated_encoder]
                                    # benchmark both; the faster one that passes conformance
                                    # becomes the default for that language
+
+# ============================================================
+# DOMAIN CONTRACTS
+#
+# This file is the core contract. A domain (payments, orders, ...) adds its own
+# events in a separate file that builds on it. See contracts/README.md.
+# ============================================================
+domain_contracts:
+  event_prefix: required       # every event name starts with "<domain>."
+  redefine_core: reject        # no changes to core events, enums, envelopes or rules
+  attribute_types: consistent  # one attribute name has one type across all loaded files
+  conflicts: fail_build        # problems stop code generation, never surface at run time
